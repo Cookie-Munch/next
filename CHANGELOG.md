@@ -2,6 +2,14 @@
 
 Every published release, newest first. Dates are the day the version was cut.
 
+## 0.4.1 (2026-11-29)
+
+- Changed: depends on `@cookiemunch/react` ^0.8.0, so `ConsentIdentity` (with `tokenUrl`) is exported from `@cookiemunch/next`. 0.4.0 still pinned ^0.7.0 (SlideCold).
+
+## 0.4.0 (2026-11-25)
+
+- Added: `<CookieMunchTag>` for client layouts, and every `@cookiemunch/react` export (`RightsLink`, `CookieDeclaration`, …) from `@cookiemunch/next`.
+
 ## 0.3.2 (2026-11-12)
 
 - Changed: `<CookieMunchScript>` follows the site's `embedChannel`. A pinned site gets that release's `/v/<version>/consent.js` with `integrity` and `crossorigin="anonymous"`, read from `GET /v1/embed?cbid=` and cached for five minutes. A stable site keeps the floating tag.
