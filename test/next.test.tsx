@@ -208,9 +208,12 @@ describe('@cookiemunch/react 0.8 through @cookiemunch/next (SlideCold #8)', () =
     const next = await import('../src/index.js');
     expect(typeof (next as Record<string, unknown>).ConsentIdentity).toBe('function');
     const { readFileSync } = await import('node:fs');
-    const react = JSON.parse(readFileSync(new URL('../../react/package.json', import.meta.url), 'utf8')) as { version: string };
     const own = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')) as { dependencies: Record<string, string> };
-    expect(own.dependencies['@cookiemunch/react']).toBe('workspace:*');
-    expect(react.version.localeCompare('0.8.0', undefined, { numeric: true })).toBeGreaterThanOrEqual(0);
+    const range = own.dependencies['@cookiemunch/react']!;
+    // In the monorepo it is workspace:* (the mirror writes the current version); a published copy names it.
+    const version = range === 'workspace:*'
+      ? (JSON.parse(readFileSync(new URL('../../react/package.json', import.meta.url), 'utf8')) as { version: string }).version
+      : range.replace(/^\^/, '');
+    expect(version.localeCompare('0.8.0', undefined, { numeric: true })).toBeGreaterThanOrEqual(0);
   });
 });
